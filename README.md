@@ -5,7 +5,7 @@ fortnite-gg sprites scrapper and aggregator
 ## Host locally
 
 ```bash
-python.exe -m http.server 8000
+python.exe -m http.server 8000 -d ./docs/
 ```
 
 ## Pages

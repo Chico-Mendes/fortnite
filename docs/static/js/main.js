@@ -1,11 +1,17 @@
 const API_URL = "";
-const frogChicoId = 3925413;
-let   frogChicoDoc;
+const ids = [3925413];
+const docs = [];
 let seasons = [];
-let currentSeason = 0;
 init();
 
 async function init() {
+	// ids.forEach(async (id) => {
+	//     const doc = await getDocument(`${API_URL}?id=${id}`);
+	//     docs.push(doc);
+	// });
+	const template = document.querySelector("template");
+	docs.push(template.content);
+
 	console.log(getSeasons());
 
 	// test worker
@@ -17,24 +23,18 @@ async function init() {
 }
 
 async function getDocument(url) {
-    const response = await fetch(url);
-    const html = await response.text();
+	const response = await fetch(url);
+	const html = await response.text();
 
-    return new DOMParser()
-        .parseFromString(html, "text/html");
+	return new DOMParser().parseFromString(html, "text/html");
 }
 
 function getSeasons() {
-    const div = frogChicoDoc.getElementById("sprites-season-filters");
-    const season_divs = div.querySelectorAll("[data-sprite-season]");
-    seasons = [...season_divs]
-        .map(sd => Number(sd.dataset.spriteSeason))
-        .filter(Number.isFinite);
+	const div = docs[0].getElementById("sprites-season-filters");
+	const season_divs = div.querySelectorAll("[data-sprite-season]");
+	seasons = [...season_divs]
+		.map((sd) => Number(sd.dataset.spriteSeason))
+		.filter(Number.isFinite);
 
-    return seasons;
-}
-
-function getCurrentSeason() {
-    currentSeason = Math.max(...seasons);
-    return currentSeason;
+	return seasons;
 }
