@@ -6,14 +6,14 @@ let currentSeason = 0;
 init();
 
 async function init() {
-    // frogChicoDoc = await getDocument(`${API_URL}?id=${frogChicoId}`);
-    // console.log(frogChicoDoc);
-    const template = document.querySelector("template");
-    frogChicoDoc = template.content;
-    
+	console.log(getSeasons());
 
-    console.log(getSeasons());
-    console.log(getCurrentSeason());
+	// test worker
+	const response = await fetch(
+		"https://fortnite-proxy.chico-mendes.workers.dev/",
+	);
+	const html = await response.text();
+	console.log(html);
 }
 
 async function getDocument(url) {
