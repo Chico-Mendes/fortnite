@@ -8,7 +8,7 @@ export default {
 		}
 
 		try {
-			const response = await fetch("https://fortnite.gg/", {
+			const response = await fetch("https://fortnite.gg/sprites", {
 				headers: {
 					"User-Agent": "Mozilla/5.0",
 				},
