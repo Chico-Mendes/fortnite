@@ -9,10 +9,10 @@ async function init() {
 	//     const doc = await getDocument(`${API_URL}?id=${id}`);
 	//     docs.push(doc);
 	// });
-	const template = document.querySelector("template");
-	docs.push(template.content);
+	// const template = document.querySelector("template");
+	// docs.push(template.content);
 
-	console.log(getSeasons());
+	// console.log(getSeasons());
 
 	// test worker
 	const response = await fetch(
